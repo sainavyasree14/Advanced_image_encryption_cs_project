@@ -1,0 +1,62 @@
+## 1. Backdoors & Viruses
+**What it is:**
+- **Backdoor:** Think of it like a secret, hidden entrance to a house. Even if the front door is locked, someone who knows about the backdoor can get in anytime without a key. Hackers use this to sneak into computer systems without being noticed.
+- **Virus:** This is like a biological virus, but for computers. It attaches itself to normal files. When you open the infected file, the virus "infects" your computer and spreads to other files, sometimes causing damage.
+
+**How to stop it:** Use good antivirus software, keep your computer updated, and don't open shady links or attachments.
+
+## 2. SQL Injection (SQLi)
+**What it is:** Imagine a login screen asking for your username. Instead of typing your name, you type a database command like "delete everything." If the website isn't secure, it directly runs your command and deletes its own database. It's essentially tricking a website into running malicious database commands.
+
+**How to stop it:** Websites should treat user input strictly as text, not as commands. They should use a technique called "Parameterized Queries" which safely separates the data from the command.
+
+## 3. Local File Inclusion (LFI)
+**What it is:** This happens when a website carelessly uses a URL to load files. For example, `website.com/?file=about.txt`. A hacker might change it to `website.com/?file=../../passwords.txt` to trick the website into showing sensitive hidden files stored on the server.
+
+**How to stop it:** Don't let users directly request file names. If you must, use a strict approved list (like saying "you can only ask for files A, B, or C").
+
+## 4. HTML & iFrame Injection
+**What it is:**
+- **HTML Injection:** When you type a comment on a website, you might use bold text like `<b>hello</b>`. If the website isn't careful, a hacker could inject malicious code instead of a comment, changing how the website looks or tricking other users.
+- **iFrame Injection:** This is when a hacker embeds a fake, invisible website on top of a real one. You might think you're clicking a "Play" button on a video, but you're actually clicking a hidden "Transfer Money" button.
+
+**How to stop it:** Strip away or safely encode any special characters (like `<` and `>`) from user input before displaying it.
+
+## 5. File Upload Vulnerabilities
+**What it is:** A website lets you upload a profile picture. Instead of an image, a hacker uploads a nasty script. If the website doesn't check the file properly and runs it, the hacker can take control of the entire server.
+
+**How to stop it:** Check the actual contents of the file, not just the name. Set strict limits on file sizes, rename files automatically, and store them securely.
+
+## 6. Insecure Design Flaws
+**What it is:** These are bad architectural choices. For example: letting users pick "123" as a password, making password reset links that never expire, or sending sensitive data without encryption (HTTP instead of HTTPS).
+
+**How to stop it:** Force strong passwords, use secure and temporary reset links, and always use HTTPS.
+
+## 7. Business Logic Errors & Parameter Tampering
+**What it is:** This is when a hacker breaks the "rules" of the website. For example, catching the web request right before checking out an online shopping cart and changing the price from $100 to $1. 
+
+**How to stop it:** The website should never trust the price sent from the user's browser. It should always double-check the final math and prices on its own secure servers.
+
+## 8. Authentication & Rate Limiting (OTP Bypass)
+**What it is:** Rate limiting is like putting a cooldown timer on guessing passwords. If a website doesn't have it, a hacker can use a bot to guess a 4-digit OTP (One Time Password) 10,000 times in a few seconds until they get it right, breaking into your account.
+
+**How to stop it:** Lock the account or add a delay (like CAPTCHA) after a few failed guesses. 
+
+## 9. Host Header Injection & Open Redirect
+**What it is:** 
+- **Open Redirect:** A website uses a link to send you somewhere else after logging in. A hacker modifies the link so that after you log in, it redirects you to a fake login page to steal your credentials.
+- **Host Header Injection:** Tricking the server into sending sensitive emails (like password resets) with links that point to the hacker's website instead of the real one.
+
+**How to stop it:** Keep a strict list of allowed website addresses and never blindly trust the web address the user's browser claims to be visiting.
+
+## 10. Cross-Site Scripting (XSS)
+**What it is:** Similar to HTML injection, but specifically injecting malicious JavaScript. If a hacker puts a malicious script in a forum post, anyone who reads the post will accidentally run the script in their browser. The script can then steal their login session.
+
+**How to stop it:** Clean up and encode all text that comes from users before showing it on the screen.
+
+## 11. Broken Access Control & IDOR
+**What it is:** 
+- **Broken Access Control:** When a regular user figures out how to access admin-only pages.
+- **IDOR:** Imagine your bank account summary is at `bank.com/account?id=10`. If you change the `10` to `11` and the bank actually shows you person 11's account, that's IDOR. The website failed to check if *you* own account 11.
+
+**How to stop it:** Always check if the current user has the correct permission every single time they try to view or change something. Use random, unguessable IDs instead of simple numbers.
